@@ -36,7 +36,9 @@ const Register = () => {
     <div className="auth-page">
       <div ref={formRef} className="auth-form">
         <h2>Join LearnNest</h2>
-        <p className="auth-subtitle">Create an account and verify your email with OTP.</p>
+        <p className="auth-subtitle">
+          Create an account and verify your email with OTP.
+        </p>
         <form onSubmit={submitHandler}>
           <label htmlFor="register-name">Full Name</label>
           <input
