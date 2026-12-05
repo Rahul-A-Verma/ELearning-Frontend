@@ -1,73 +1,85 @@
 .courses {
   background-color: #053474;
-  padding: 120px 5%;
-  text-align: center;
+  padding: 120px 5% 80px;
   min-height: 100vh;
   position: relative;
-  overflow: hidden;
+  overflow-x: hidden;
+  box-sizing: border-box;
 }
 
-/* Decorative background glow */
 .courses-blur {
   position: absolute;
   top: 20%;
   left: -10%;
   width: 50vw;
   height: 50vw;
-  background: radial-gradient(circle, rgba(110, 193, 228, 0.1) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(110, 193, 228, 0.12) 0%, transparent 70%);
   pointer-events: none;
   z-index: 1;
 }
 
-.courses h2 {
-  font-size: 42px;
-  color: #ffffff;
-  margin-bottom: 60px;
-  font-weight: 800;
+.courses-inner {
   position: relative;
   z-index: 2;
-  letter-spacing: -1px;
+  max-width: 1280px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.courses-heading {
+  font-size: clamp(28px, 4vw, 42px);
+  color: #ffffff;
+  margin: 0 auto 50px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
 }
 
 .course-container {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 320px));
   justify-content: center;
-  gap: 40px;
-  position: relative;
-  z-index: 2;
-  max-width: 1400px;
-  margin: 0 auto;
+  align-items: stretch;
+  gap: 32px;
+  width: 100%;
 }
 
-/* Wrapper to handle GSAP animations without breaking CourseCard internal layout */
 .course-card-wrapper {
-  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.course-card-wrapper:hover {
-  transform: translateY(-10px);
+  display: flex;
+  width: 100%;
 }
 
 .no-courses {
-  padding: 50px;
+  grid-column: 1 / -1;
+  padding: 50px 24px;
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(10px);
   border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.7);
-  max-width: 500px;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 520px;
   margin: 0 auto;
 }
 
 @media (max-width: 768px) {
   .courses {
-    padding: 100px 20px;
+    padding: 100px 16px 60px;
   }
-  .courses h2 {
-    font-size: 32px;
+
+  .courses-heading {
+    margin-bottom: 35px;
   }
+
   .course-container {
-    gap: 25px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .course-container {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+    margin: 0 auto;
   }
 }

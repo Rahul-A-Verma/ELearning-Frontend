@@ -30,45 +30,70 @@ const CourseCard = ({ course }) => {
 
   return (
     <div className="course-card">
-      <img src={`${server}/${course.image}`} alt={course.title} className="course-image" />
-      <h3 className="course-title">{course.title}</h3>
-      <p className="instructor">Instructor: <span>{course.createdBy}</span></p>
-      <p className="duration">Duration: <span>{course.duration} weeks</span></p>
-      <p className="price">Price: <span>₹{course.price}</span></p>
+      <div className="course-image-box">
+        <img
+          src={`${server}/${course.image}`}
+          alt={course.title}
+          className="course-image"
+        />
+      </div>
 
-      {isAuth ? (
-  user?.role !== "admin" ? (
-    user?.subscription.includes(course._id) ? (
-      <button onClick={() => navigate(`/course/study/${course._id}`)} className="common-btn">
-        Continue Learning
-      </button>
-    ) : (
-      <button onClick={() => navigate(`/course/${course._id}`)} className="common-btn">
-        Enroll Now
-      </button>
-    )
-  ) : (
-    <>
-      <button onClick={() => navigate(`/course/study/${course._id}`)} className="common-btn">
-        View Content
-      </button>
-    </>
-  )
-) : (
-  <button onClick={() => navigate("/login")} className="common-btn">
-    Get Started
-  </button>
-)}
+      <div className="course-card-body">
+        <h3 className="course-title">{course.title}</h3>
+        <div className="course-meta">
+          <p className="instructor">
+            Instructor: <span>{course.createdBy}</span>
+          </p>
+          <p className="duration">
+            Duration: <span>{course.duration} weeks</span>
+          </p>
+          <p className="price">
+            Price: <span>₹{course.price}</span>
+          </p>
+        </div>
+      </div>
 
-{/* Admin Delete button */}
-{user?.role === "admin" && (
-  <div className="admin-btn-wrapper">
-    <button onClick={() => deleteHandler(course._id)} className="delete-btn">
-      Delete Course
-    </button>
-  </div>
-)}
+      <div className="course-card-actions">
+        {isAuth ? (
+          user?.role !== "admin" ? (
+            user?.subscription?.includes(course._id) ? (
+              <button
+                onClick={() => navigate(`/course/study/${course._id}`)}
+                className="common-btn"
+              >
+                Continue Learning
+              </button>
+            ) : (
+              <button
+                onClick={() => navigate(`/course/${course._id}`)}
+                className="common-btn"
+              >
+                Enroll Now
+              </button>
+            )
+          ) : (
+            <button
+              onClick={() => navigate(`/course/study/${course._id}`)}
+              className="common-btn"
+            >
+              View Content
+            </button>
+          )
+        ) : (
+          <button onClick={() => navigate("/login")} className="common-btn">
+            Get Started
+          </button>
+        )}
 
+        {user?.role === "admin" && (
+          <button
+            onClick={() => deleteHandler(course._id)}
+            className="delete-btn"
+          >
+            Delete Course
+          </button>
+        )}
+      </div>
     </div>
   );
 };
