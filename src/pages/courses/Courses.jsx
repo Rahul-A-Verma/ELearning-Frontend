@@ -44,7 +44,7 @@ const Courses = () => {
     <section ref={sectionRef} className="courses">
       <div className="courses-blur"></div>
       <div className="courses-inner">
-        <h2 className="courses-heading">Explore Our Expert-Led Courses</h2>
+        <h2 className="courses-heading">Explore Our Courses</h2>
 
         <div className="course-container">
           {courses && courses.length > 0 ? (

@@ -11,20 +11,22 @@ const Verify = () => {
   const formRef = useRef(null);
 
   useLayoutEffect(() => {
-     let ctx = gsap.context(() => {
-       gsap.from(formRef.current, {
-      y: 30,
-      opacity: 0,
-      duration: 1,
-      ease: "power4.out",
-      clearProps: "all",
-    });
-     },formRef)
-   return () => ctx.revert();
+    let ctx = gsap.context(() => {
+      gsap.from(formRef.current, {
+        y: 30,
+        opacity: 0,
+        duration: 0.7,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+    }, formRef);
+
+    return () => ctx.revert();
   }, []);
 
   const submitHandler = async (e) => {
     e.preventDefault();
+    if (btnLoading) return;
     await verifyOtp(Number(otp), navigate);
   };
 
@@ -32,24 +34,25 @@ const Verify = () => {
     <div className="auth-page">
       <div ref={formRef} className="auth-form">
         <h2>Verification</h2>
-        <p style={{ marginBottom: '20px', color: 'rgba(255,255,255,0.7)' }}>
-          Enter the OTP sent to your email to activate your account.
+        <p className="auth-subtitle">
+          Enter the 6-digit OTP sent to your email to activate your account.
         </p>
         <form onSubmit={submitHandler}>
-          <label htmlFor="otp">Enter OTP</label>
+          <label htmlFor="verify-otp">Enter OTP</label>
           <input
+            id="verify-otp"
             type="number"
+            className="otp-input"
             value={otp}
             onChange={(e) => setOtp(e.target.value)}
             required
-            placeholder="6-digit code"
-            style={{ textAlign: 'center', letterSpacing: '4px', fontSize: '20px' }}
+            placeholder="000000"
           />
           <button disabled={btnLoading} type="submit" className="common-btn">
             {btnLoading ? "Verifying..." : "Verify OTP"}
           </button>
         </form>
-        <p>
+        <p className="auth-footer-text">
           Need to change email? <Link to="/register">Go back</Link>
         </p>
       </div>

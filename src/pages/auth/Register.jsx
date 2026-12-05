@@ -13,15 +13,13 @@ const Register = () => {
   const formRef = useRef(null);
 
   useLayoutEffect(() => {
-    // 1. Use gsap.context for proper cleanup on unmount
     let ctx = gsap.context(() => {
       gsap.from(formRef.current, {
         y: 30,
         opacity: 0,
-        duration: 1,
-        ease: "power4.out",
-        // 2. Clear inline styles so they don't get stuck
-        clearProps: "all", 
+        duration: 0.7,
+        ease: "power3.out",
+        clearProps: "all",
       });
     }, formRef);
 
@@ -30,16 +28,19 @@ const Register = () => {
 
   const submitHandler = async (e) => {
     e.preventDefault();
-    await registerUser(userName, email, password, navigate);
+    if (btnLoading) return;
+    await registerUser(userName.trim(), email.trim(), password, navigate);
   };
 
   return (
     <div className="auth-page">
       <div ref={formRef} className="auth-form">
         <h2>Join LearnNest</h2>
+        <p className="auth-subtitle">Create an account and verify your email with OTP.</p>
         <form onSubmit={submitHandler}>
-          <label htmlFor="name">Full Name</label>
+          <label htmlFor="register-name">Full Name</label>
           <input
+            id="register-name"
             type="text"
             value={userName}
             onChange={(e) => setUserName(e.target.value)}
@@ -47,8 +48,9 @@ const Register = () => {
             placeholder="Your Name"
           />
 
-          <label htmlFor="email">Email</label>
+          <label htmlFor="register-email">Email</label>
           <input
+            id="register-email"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -56,8 +58,9 @@ const Register = () => {
             placeholder="Email Address"
           />
 
-          <label htmlFor="password">Password</label>
+          <label htmlFor="register-password">Password</label>
           <input
+            id="register-password"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -69,7 +72,7 @@ const Register = () => {
             {btnLoading ? "Processing..." : "Create Account"}
           </button>
         </form>
-        <p>
+        <p className="auth-footer-text">
           Already have an account? <Link to="/login">Login</Link>
         </p>
       </div>

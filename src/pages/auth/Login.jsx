@@ -13,46 +13,47 @@ const Login = () => {
   const [password, setPassword] = useState("");
   const formRef = useRef(null);
 
-useLayoutEffect(() => {
-  let ctx = gsap.context(() => {
-    // We animate FROM these values
-    gsap.from(formRef.current, {
-      y: 40,
-      opacity: 0,
-      duration: 0.8,
-      ease: "power4.out",
-      clearProps: "all", // This deletes all GSAP styles when done!
-      // onComplete: () => {
-      //   // Double-check visibility
-      //   gsap.set(formRef.current, { opacity: 1, visibility: "visible" });
-      // }
-    });
-  }, formRef);
+  useLayoutEffect(() => {
+    let ctx = gsap.context(() => {
+      gsap.from(formRef.current, {
+        y: 30,
+        opacity: 0,
+        duration: 0.7,
+        ease: "power3.out",
+        clearProps: "all",
+      });
+    }, formRef);
 
-  return () => ctx.revert(); // Cleanup
-}, []);
+    return () => ctx.revert();
+  }, []);
 
   const submitHandler = async (e) => {
     e.preventDefault();
-    await loginUser(email, password, navigate, fetchMyCourse);
+    if (btnLoading) return;
+    await loginUser(email.trim(), password, navigate, fetchMyCourse);
   };
 
   return (
     <div className="auth-page">
       <div ref={formRef} className="auth-form">
         <h2>Login</h2>
+        <p className="auth-subtitle">Sign in to continue your learning journey.</p>
         <form onSubmit={submitHandler}>
-          <label htmlFor="email">Email</label>
+          <label htmlFor="login-email">Email</label>
           <input
+            id="login-email"
             type="email"
+            placeholder="Enter your email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
 
-          <label htmlFor="password">Password</label>
+          <label htmlFor="login-password">Password</label>
           <input
+            id="login-password"
             type="password"
+            placeholder="Enter your password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
@@ -62,8 +63,8 @@ useLayoutEffect(() => {
             {btnLoading ? "Please Wait..." : "Login"}
           </button>
         </form>
-        <p>
-          Don't have an account? <Link to="/register">Register</Link>
+        <p className="auth-footer-text">
+          Don&apos;t have an account? <Link to="/register">Register</Link>
         </p>
       </div>
     </div>
